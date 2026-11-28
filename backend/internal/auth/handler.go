@@ -15,15 +15,12 @@ func NewHandler(service *Service) *Handler {
 	return &Handler{service: service}
 }
 
-// Register adds the auth routes to router.
 func (handler *Handler) Register(router *http.ServeMux) {
 	router.HandleFunc("POST /auth/sign-up", handler.signUp)
 	router.HandleFunc("POST /auth/sign-in", handler.signIn)
 	router.HandleFunc("POST /auth/sign-out", handler.signOut)
 	router.Handle("GET /me", handler.RequireUser(http.HandlerFunc(handler.me)))
 }
-
-// The request and response types below are the JSON the app sends and receives.
 
 type signUpRequest struct {
 	Name     string `json:"name"`
@@ -36,7 +33,6 @@ type signInRequest struct {
 	Password string `json:"password"`
 }
 
-// sessionResponse matches the app's `Session` type in src/lib/auth.ts.
 type sessionResponse struct {
 	Name  string `json:"name"`
 	Email string `json:"email"`
@@ -97,7 +93,6 @@ func (handler *Handler) signOut(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// me runs behind RequireUser, so the signed-in user is already in the context.
 func (handler *Handler) me(w http.ResponseWriter, r *http.Request) {
 	user := UserFromContext(r.Context())
 
@@ -113,8 +108,6 @@ func newSessionResponse(session Session) sessionResponse {
 	}
 }
 
-// writeError turns an error from the service into the matching HTTP response.
-// This is the only place that decides which status code each error gets.
 func writeError(w http.ResponseWriter, err error) {
 	var fieldError *FieldError
 	if errors.As(err, &fieldError) {

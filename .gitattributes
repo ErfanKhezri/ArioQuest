@@ -2,3 +2,4 @@
 # checked out on Windows; systemd misreads a unit file with CRLF line endings.
 deploy/** text eol=lf
 **/deploy/** text eol=lf
+graphify-out/graph.json merge=graphify

@@ -120,6 +120,7 @@ export const app = {
     email: "Email",
     password: "Password",
     forgotPassword: "Forgot password?",
+    defaultAccount: "Server is down for now. Sign in with:",
     comingSoon: "Coming soon",
     passwordPlaceholder: "At least 8 characters",
     showPassword: "Show password",

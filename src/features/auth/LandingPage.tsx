@@ -7,6 +7,7 @@ import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { t } from "@/i18n";
 import type { Session } from "@/lib/auth";
 import { LiveDemo } from "./LiveDemo";
+import { DEFAULT_PASSWORD, DEFAULT_USERNAME } from "@/lib/auth";
 import { LoginCard, type FieldName } from "./LoginCard";
 
 const features: Array<{ icon: IconName; id: "protocols" | "tests" | "collections" }> = [
@@ -147,6 +148,12 @@ export function LandingPage({ onSignedIn }: { onSignedIn: (session: Session) => 
         >
           <LoginCard {...cardEvents} />
           <p className="mt-4 text-center text-xs text-subtle">{t("landing.localOnly")}</p>
+          <p className="mt-2 text-center text-xs text-muted">
+            {t("login.defaultAccount")}{" "}
+            <span dir="ltr" className="font-mono text-fg">
+              {DEFAULT_USERNAME} / {DEFAULT_PASSWORD}
+            </span>
+          </p>
         </div>
       </section>
     </div>

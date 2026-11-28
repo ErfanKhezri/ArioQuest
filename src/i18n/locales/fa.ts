@@ -123,6 +123,7 @@ export const app: Strings<typeof en> = {
     email: "ایمیل",
     password: "رمز عبور",
     forgotPassword: "رمز عبور را فراموش کرده‌اید؟",
+    defaultAccount: "سرور فعلاً در دسترس نیست. با این حساب وارد شوید:",
     comingSoon: "به‌زودی",
     passwordPlaceholder: "دست‌کم ۸ کاراکتر",
     showPassword: "نمایش رمز عبور",

@@ -9,8 +9,6 @@ import (
 	"arioquest/backend/internal/platform/database"
 )
 
-// Repository is everything the service needs from storage. Session tokens are
-// only ever stored as hashes.
 type Repository interface {
 	CreateUser(ctx context.Context, user User) (User, error)
 	FindUserByEmail(ctx context.Context, email string) (User, error)
@@ -19,7 +17,6 @@ type Repository interface {
 	DeleteSession(ctx context.Context, tokenHash string) error
 }
 
-// SQLiteRepository is the Repository that stores data in SQLite.
 type SQLiteRepository struct {
 	sqlDatabase *sql.DB
 }
@@ -28,8 +25,6 @@ func NewSQLiteRepository(sqlDatabase *sql.DB) *SQLiteRepository {
 	return &SQLiteRepository{sqlDatabase: sqlDatabase}
 }
 
-// CreateUser saves a new user and returns it with its ID filled in.
-// It returns ErrEmailTaken when the email already has an account.
 func (repository *SQLiteRepository) CreateUser(ctx context.Context, user User) (User, error) {
 	result, err := repository.sqlDatabase.ExecContext(ctx,
 		`INSERT INTO users (name, email, password_hash, created_at) VALUES (?, ?, ?, ?)`,
@@ -67,7 +62,6 @@ func (repository *SQLiteRepository) CreateSession(ctx context.Context, tokenHash
 	return err
 }
 
-// FindUserBySession returns the owner of a session that has not expired at now.
 func (repository *SQLiteRepository) FindUserBySession(ctx context.Context, tokenHash string, now time.Time) (User, error) {
 	row := repository.sqlDatabase.QueryRowContext(ctx,
 		`SELECT users.id, users.name, users.email, users.password_hash, users.created_at
@@ -87,8 +81,6 @@ func (repository *SQLiteRepository) DeleteSession(ctx context.Context, tokenHash
 	return err
 }
 
-// readUser copies one row of the users table into a User.
-// It returns errNotFound when the query found no row.
 func readUser(row *sql.Row) (User, error) {
 	var user User
 	var createdAtUnix int64

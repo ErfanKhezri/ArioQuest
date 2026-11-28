@@ -9,7 +9,6 @@ import { AuthError, signIn, signUp, type Session } from "@/lib/auth";
 type Mode = "signin" | "signup";
 export type FieldName = "name" | "email" | "password";
 
-/** Card events the landing page turns into Ario's reactions. */
 interface LoginCardProps {
   onSignedIn: (session: Session) => void;
   onSubmit: () => void;
@@ -75,11 +74,9 @@ export function LoginCard({
         ]}
         className="h-10 px-4"
       />
-      {/* Remount per mode so the first field gets focus again. */}
       <form
         key={mode}
         onSubmit={submit}
-        // Inputs carry their field in `name`; the toggle button has none.
         onFocus={(e) => {
           const field = e.target.getAttribute("name");
           if (field) onFocusField(field as FieldName);

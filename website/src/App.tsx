@@ -3,7 +3,6 @@ import { lazy, Suspense } from "react";
 import { Hero } from "./sections/Hero";
 import { Nav } from "./sections/Nav";
 
-// Everything below the first screen loads after it.
 const Protocols = lazy(() => import("./sections/Protocols"));
 const Testing = lazy(() => import("./sections/Testing"));
 const Runner = lazy(() => import("./sections/Runner"));
